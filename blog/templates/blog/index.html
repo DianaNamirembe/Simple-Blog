@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'post_list' %}">My Simple Blog</a>
+            <a href="{% url 'post_create' %}" class="btn btn-success">Add New Post</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group">
+                    <a href="{% url 'post_list' %}" class="list-group-item list-group-item-action active">All
+                        Categories</a>
+                    {% for cat in categories %}
+                    <a href="{% url 'category_posts' cat.id %}" class="list-group-item list-group-item-action">
+                        {{ cat.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                {% if selected_category %}
+                <h3 class="mb-4">Showing: {{ selected_category.name }}</h3>
+                {% endif %}
+
+                {% for post in posts %}
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title">{{ post.title }}</h2>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ post.category.name }} | {{ post.created_at|date:"M d, Y" }}</h6>
+                        <p class="card-text">{{ post.content|linebreaks }}</p>
+                        <a href="{% url 'post_edit' post.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{% url 'post_delete' post.id %}" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Delete this post?')">Delete</a>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No posts found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
